@@ -1,0 +1,9 @@
+function [x] = mySolve(A,b)
+    [L, U, P] = myLU(A);
+    
+    y = myfwdsub(L, b);
+    x = backsub(U,y);
+    x = P * x
+end
+
+
