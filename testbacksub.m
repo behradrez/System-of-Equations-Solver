@@ -1,10 +1,9 @@
 function [U, x, b] = generate_variables()
     % Generate a vector and matrix of size 1000
     matrix_len = 1000;
-    temp = magic(matrix_len);
-    x = temp(1:matrix_len,1);
-    U = magic(matrix_len);
-
+    x = randi(10000, [matrix_len, 1]);
+    U = randi(10000, matrix_len);
+       
     % Convert matrix into upper triangular matrix by masking lower regions
     for row = 2:1:matrix_len
         for col = 1:1:(row-1)

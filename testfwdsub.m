@@ -3,11 +3,10 @@ function [L, x, b] = generate_variables()
     matrix_len = 1000;
 
     % Generate X vector
-    temp = magic(matrix_len);
-    x = temp(1:matrix_len,1);
+    x = randi(10000, [matrix_len, 1]);
     
     % Generate lower triangular matrix
-    L = magic(matrix_len);
+    L = randi(10000, matrix_len);
     for row = 1:1:matrix_len
         for col = matrix_len:-1:(row+1)
             L(row,col) = 0;
